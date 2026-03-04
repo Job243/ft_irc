@@ -3,12 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   main.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: asoumare <asoumare@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jmafueni <jmafueni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/27 14:17:39 by idioumas          #+#    #+#             */
-/*   Updated: 2025/11/01 19:44:28 by asoumare         ###   ########.fr       */
+/*   Created: 2026/03/04 18:51:52 by jmafueni          #+#    #+#             */
+/*   Updated: 2026/03/04 18:51:53 by jmafueni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+
 
 #include "../include/IRC_Serveur.hpp"
 
@@ -25,17 +27,13 @@
 static bool parsePort(const char* s, int& out_port) {
     std::istringstream iss(s);
     int p = 0;
-    if (!(iss >> p)) {
-        return false;  // conversion échouée
-    }
-    // vérifier qu'il n'y a rien après le nombre
+    if (!(iss >> p))
+        return false;
     char c;
-    if (iss >> c) {
-        return false;  // caractères invalides après le nombre
-    }
-    if (p < 1 || p > 65535) {
-        return false;  // port hors plage
-    }
+    if (iss >> c)
+        return false;
+    if (p < 1 || p > 65535)
+        return false;
     out_port = p;
     return true;
 }
@@ -51,15 +49,12 @@ int main(int ac, char** av)
     signal(SIGPIPE, SIG_IGN);
 
     if (ac == 1) {
-        // pas d'argument : on garde les valeurs par défaut
-    } else if (ac == 2) {
-        // 1 argument : c'est le port
+    } else if (ac == 2){
         if (!parsePort(av[1], port)) {
             std::cerr << "Port invalide : '" << av[1] << "'. Utiliser un entier entre 1 et 65535.\n";
             return 1;
         }
     } else if (ac == 3) {
-        // 2 arguments : port et pass
         if (!parsePort(av[1], port)) {
             std::cerr << "Port invalide : '" << av[1] << "'. Utiliser un entier entre 1 et 65535.\n";
             return 1;
@@ -75,7 +70,6 @@ int main(int ac, char** av)
 
     std::cout << "port = " << port << ", pass = " << pass << std::endl;
 
-    // Instancie ton serveur avec le port et le mot de passe choisis
     IRC_Serveur irc(port, pass);
     irc.run();
 

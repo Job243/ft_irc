@@ -6,7 +6,7 @@
 /*   By: jmafueni <jmafueni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/15 20:47:47 by asoumare          #+#    #+#             */
-/*   Updated: 2026/02/24 17:15:13 by jmafueni         ###   ########.fr       */
+/*   Updated: 2026/02/27 17:01:42 by jmafueni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -111,7 +111,7 @@ void change_nickname(std::vector<Client>& clients, std::string nick, int i)
 
     if (!clients[i].get_nickname().empty())
     {
-        send(clients[i].get_fd_client(), "vous ne pouvez pas changer de nickname !\n", 41, 0); // pas obliger
+        send(clients[i].get_fd_client(), "vous ne pouvez pas changer de nickname !\n", 41, 0);
         return;
     }
 
@@ -132,7 +132,7 @@ void change_nickname(std::vector<Client>& clients, std::string nick, int i)
 }
 
 
-void change_username(Client &clients, std::string user, Client &client) // ajouter le -> <hostname> <servername> :<realname>
+void change_username(Client &clients, std::string user, Client &client)
 {
     user.erase(user.find_last_not_of(" \r\n") + 1);
     
@@ -245,39 +245,8 @@ bool parse_dcc_send(const std::string& msg, std::string& filename, std::string& 
 
 	return true;
 }
-// PRIVMSG Job :\x01DCC SEND banned_word.txt 127001 5001 123\x01
+
 //  PRIVMSG Job :DCC SEND banned_word.txt 127001 5001 123
-
-// bool parse_dcc_send(const std::string& msg, std::string& filename, std::string& ip, std::string& port, std::string& size)
-// {
-//     std::string clean = msg;
-
-//     if (!clean.empty() && clean[0] == '\x01') {
-//         clean = clean.substr(1);
-//     }
-//     if (!clean.empty() && clean[clean.size() - 1] == '\x01') {
-//         clean = clean.substr(0, clean.size() - 1);
-//     }
-
-//     if (clean.find("DCC SEND") == std::string::npos) {
-//         return false;
-//     }
-
-//     std::stringstream ss(clean);
-//     std::string dcc, send;
-
-//     ss >> dcc >> send >> filename >> ip >> port >> size;
-
-//     if (dcc != "DCC" || send != "SEND") {
-//         return false;
-//     }
-
-//     if (filename.empty() || ip.empty() || port.empty()) {
-//         return false;
-//     }
-
-//     return true;
-// }
 
 int create_dcc_socket(int port)
 {

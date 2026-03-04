@@ -3,12 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   Chanel.cpp                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
+/*   By: jmafueni <jmafueni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/27 18:46:44 by marvin            #+#    #+#             */
-/*   Updated: 2025/08/27 18:46:44 by marvin           ###   ########.fr       */
+/*   Created: 2026/03/04 18:52:40 by jmafueni          #+#    #+#             */
+/*   Updated: 2026/03/04 18:52:40 by jmafueni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+
 
 #include "../include/Chanel.hpp"
 #include <vector>

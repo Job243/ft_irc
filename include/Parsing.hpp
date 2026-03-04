@@ -6,7 +6,7 @@
 /*   By: jmafueni <jmafueni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/03 17:37:39 by jmafueni          #+#    #+#             */
-/*   Updated: 2026/02/22 19:55:34 by jmafueni         ###   ########.fr       */
+/*   Updated: 2026/02/27 17:02:50 by jmafueni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,25 +40,3 @@ struct ParsedCommand
 
 void	parse(const std::string& line, ParsedCommand& parse);
 void	botfilterMessage(ParsedCommand& parse, std::string& message, const std::string& filename);
-
-
-// #ifndef PARSING_HPP
-// #define PARSING_HPP
-
-// #include <string>
-// #include <vector>
-// #include <sstream>
-// #include <iostream>
-
-// struct  IRCMessage{
-//     std::string     prefix;
-//     std::string     command;
-//     std::vector<std::string>    params;
-// };
-
-
-// IRCMessage  parseIRCMessage(const std::string& rawInput);
-// void    handleIRCMessage(const IRCMessage& msg);
-
-
-// #endif
